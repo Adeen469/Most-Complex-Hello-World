@@ -1,4 +1,5 @@
 import hashlib
+import os
 import random
 import sys
 import time
@@ -14,6 +15,25 @@ from hello_pkg import (TARGET, Blockchain, VirtualMachine,
                        run_c_package, run_cpp_package, run_csharp_package,
                        run_java_package, save_and_load, send_and_receive,
                        validate, write_package)
+
+
+def confirm_and_reveal(final):
+    print("warning: the terminal will be cleared, then Hello World will be shown")
+    while True:
+        try:
+            answer = input("ready to see Hello World, y or n: ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            print("cancelled, Hello World was not shown")
+            return 0
+        if answer in ("y", "yes"):
+            os.system("cls" if os.name == "nt" else "clear")
+            print(final)
+            return 0
+        if answer in ("n", "no"):
+            print("ok, Hello World was not shown")
+            return 0
+        print("please enter y or n")
 
 
 def main():
@@ -166,8 +186,7 @@ def main():
     )
 
     print(f"done in {time.time() - start:.2f}s")
-    print(final)
-    return 0
+    return confirm_and_reveal(final)
 
 
 if __name__ == "__main__":
